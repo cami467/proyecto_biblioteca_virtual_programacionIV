@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Usuario - Biblioteca Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f5f5;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+            position: relative;
+        }
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #f3e5f5 0%, #e3f2fd 100%);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin-right: 10px;
+        }
+        .logo-square {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .square-1 { background: #4caf50; }
+        .square-2 { background: #e91e63; }
+        .square-3 { background: #03a9f4; }
+        .square-4 { background: #1976d2; }
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logo-text-top,
+        .logo-text-bottom {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        .nav-icon {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .nav-link.active {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+        .nav-link.active .nav-icon {
+            color: #9c27b0;
+        }
+        .user-profile {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0;
+        }
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .profile-link {
+            color: #666;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: inline-block;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+        .profile-link:hover {
+            background: #2196f3;
+            color: white;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-header {
+            background: #1976d2;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .header-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .btn-submit {
+            background: #1976d2;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.3);
+        }
+        .btn-cancel {
+            background: #6c757d;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .content-area {
+                padding: 20px;
+            }
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-square square-1"></div>
+                    <div class="logo-square square-2"></div>
+                    <div class="logo-square square-3"></div>
+                    <div class="logo-square square-4"></div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-top">Biblioteca</div>
+                    <div class="logo-text-bottom">Virtual</div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'libros:dashboard' %}" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        Principal
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:prestamo' %}" class="nav-link">
+                        <span class="nav-icon">📅</span>
+                        Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:consultar_prestamos' %}" class="nav-link">
+                        <span class="nav-icon">📋</span>
+                        Consultar Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:devolucion' %}" class="nav-link">
+                        <span class="nav-icon">✓</span>
+                        Devoluciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_usuarios' %}" class="nav-link active">
+                        <span class="nav-icon">👥</span>
+                        Usuarios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista' %}" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        Libros
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_autores' %}" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        Autores
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:descargas' %}" class="nav-link">
+                        <span class="nav-icon">⬇️</span>
+                        Descargas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:recomendaciones' %}" class="nav-link">
+                        <span class="nav-icon">💡</span>
+                        Recomendaciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:sobre_nosotros' %}" class="nav-link">
+                        <span class="nav-icon">ℹ️</span>
+                        Sobre Nosotros
+                    </a>
+                </li>
+            </ul>
+            
+            {% if user.is_authenticated %}
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+                    <div class="profile-info">
+                        <p class="profile-name">{{ user.first_name|default:user.username }}</p>
+                    </div>
+                </div>
+                <div class="profile-links">
+                    <a href="{% url 'usuarios:perfil' %}" class="profile-link">👤 Perfil</a>
+                    <form method="post" action="{% url 'usuarios:logout' %}" style="display: inline-block; width: 100%; margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="profile-link" style="width: 100%; text-align: left; border: none; background: none; padding: 10px 15px;">🚪 Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="user-profile">
+                <a href="{% url 'usuarios:login' %}" class="nav-link">🔐 Iniciar Sesión</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <div class="top-header">
+                <div class="header-title">Administración/Control/Biblioteca</div>
+                <div class="header-date">Hoy es {% now "d \d\e F \d\e Y" %}</div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="form-container">
+                    <h1 class="form-title">{% if editar %}Editar Usuario{% else %}Crear Nuevo Usuario{% endif %}</h1>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <div class="error-message">{{ form.first_name.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.apellido_paterno.id_for_label }}">{{ form.apellido_paterno.label }}</label>
+                            {{ form.apellido_paterno }}
+                            {% if form.apellido_paterno.errors %}
+                                <div class="error-message">{{ form.apellido_paterno.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.apellido_materno.id_for_label }}">{{ form.apellido_materno.label }}</label>
+                            {{ form.apellido_materno }}
+                            {% if form.apellido_materno.errors %}
+                                <div class="error-message">{{ form.apellido_materno.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.domicilio.id_for_label }}">{{ form.domicilio.label }}</label>
+                            {{ form.domicilio }}
+                            {% if form.domicilio.errors %}
+                                <div class="error-message">{{ form.domicilio.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.telefono.id_for_label }}">{{ form.telefono.label }}</label>
+                            {{ form.telefono }}
+                            {% if form.telefono.errors %}
+                                <div class="error-message">{{ form.telefono.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="error-message">{{ form.email.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+                            {{ form.password1 }}
+                            {% if form.password1.errors %}
+                                <div class="error-message">{{ form.password1.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+                            {{ form.password2 }}
+                            {% if form.password2.errors %}
+                                <div class="error-message">{{ form.password2.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if form.non_field_errors %}
+                            <div class="error-message">
+                                {{ form.non_field_errors|striptags }}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="form-actions">
+                            <a href="{% url 'libros:lista_usuarios' %}" class="btn-cancel">Cancelar</a>
+                            <button type="submit" class="btn-submit">{% if editar %}Guardar Cambios{% else %}Crear Usuario{% endif %}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

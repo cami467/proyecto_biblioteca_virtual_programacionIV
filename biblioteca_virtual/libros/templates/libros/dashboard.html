@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Biblioteca Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e3f2fd 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+        .sidebar.collapsed {
+            width: 80px;
+            padding: 30px 10px;
+        }
+        .sidebar.collapsed .logo-text,
+        .sidebar.collapsed .nav-link span:not(.nav-icon),
+        .sidebar.collapsed .profile-name {
+            display: none;
+        }
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 12px;
+        }
+        .sidebar.collapsed .nav-icon {
+            margin-right: 0;
+        }
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 5px;
+            transition: all 0.3s;
+        }
+        .toggle-sidebar:hover {
+            color: #9c27b0;
+            transform: scale(1.1);
+        }
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #f3e5f5 0%, #e3f2fd 100%);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .sidebar.collapsed .logo {
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .sidebar.collapsed .logo-icon {
+            margin-right: 0;
+        }
+        .logo-square {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .square-1 { background: #4caf50; }
+        .square-2 { background: #e91e63; }
+        .square-3 { background: #03a9f4; }
+        .square-4 { background: #1976d2; }
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logo-text-top,
+        .logo-text-bottom {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        .nav-icon {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .nav-link.active {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+        .nav-link.active .nav-icon {
+            color: #9c27b0;
+        }
+        .user-profile {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .sidebar.collapsed .profile-header {
+            justify-content: center;
+        }
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .sidebar.collapsed .profile-avatar {
+            margin-right: 0;
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0;
+        }
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .profile-link {
+            color: #666;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: inline-block;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+        .profile-link:hover {
+            background: #2196f3;
+            color: white;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: transparent;
+        }
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .welcome-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .welcome-box h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .welcome-box p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .chart-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .chart-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        .chart-container img {
+            display: block;
+            margin: 0 auto;
+        }
+        .chart-container-auto {
+            position: relative;
+            min-height: 300px;
+        }
+        .top-items {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .top-items-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .item-list {
+            list-style: none;
+            padding: 0;
+        }
+        .item-list li {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+        .item-name {
+            font-weight: 500;
+            color: #333;
+        }
+        .item-count {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-square square-1"></div>
+                        <div class="logo-square square-2"></div>
+                        <div class="logo-square square-3"></div>
+                        <div class="logo-square square-4"></div>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-text-top">Biblioteca</div>
+                        <div class="logo-text-bottom">Virtual</div>
+                    </div>
+                </div>
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <span>☰</span>
+                </button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'libros:dashboard' %}" class="nav-link active">
+                        <span class="nav-icon">📊</span>
+                        <span>Panel de Control</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:prestamo' %}" class="nav-link">
+                        <span class="nav-icon">📅</span>
+                        <span>Préstamos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:consultar_prestamos' %}" class="nav-link">
+                        <span class="nav-icon">📋</span>
+                        <span>Consultar Préstamos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:devolucion' %}" class="nav-link">
+                        <span class="nav-icon">✓</span>
+                        <span>Devoluciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:reportes' %}" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span>Reportes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_usuarios' %}" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span>Usuarios</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista' %}" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        <span>Libros</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_autores' %}" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span>Autores</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:descargas' %}" class="nav-link">
+                        <span class="nav-icon">⬇️</span>
+                        <span>Descargas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:recomendaciones' %}" class="nav-link">
+                        <span class="nav-icon">💡</span>
+                        <span>Recomendaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:sobre_nosotros' %}" class="nav-link">
+                        <span class="nav-icon">ℹ️</span>
+                        <span>Sobre Nosotros</span>
+                    </a>
+                </li>
+            </ul>
+            
+            {% if user.is_authenticated %}
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+                    <div class="profile-info">
+                        <p class="profile-name">{{ user.first_name|default:user.username }}</p>
+                    </div>
+                </div>
+                <div class="profile-links">
+                    <a href="{% url 'usuarios:perfil' %}" class="profile-link">👤 Perfil</a>
+                    <form method="post" action="{% url 'usuarios:logout' %}" style="display: inline-block; width: 100%; margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="profile-link" style="width: 100%; text-align: left; border: none; background: none; padding: 10px 15px;">🚪 Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="user-profile">
+                <a href="{% url 'usuarios:login' %}" class="nav-link">🔐 Iniciar Sesión</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1 class="page-title">Panel de Control</h1>
+            
+            <div class="welcome-box">
+                <h3>¡Bienvenido de nuevo!</h3>
+                <p>Aquí tienes un resumen de tu biblioteca.</p>
+            </div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-label">Total de Libros</div>
+                    <div class="stat-value">{{ total_libros }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👤</div>
+                    <div class="stat-label">Total de Autores</div>
+                    <div class="stat-value">{{ total_autores }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏷️</div>
+                    <div class="stat-label">Géneros</div>
+                    <div class="stat-value">{{ total_generos }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-label">Calificaciones</div>
+                    <div class="stat-value">{{ total_calificaciones }}</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Géneros Populares</h3>
+                    <div class="chart-container">
+                        <canvas id="generosChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Autores Más Representados</h3>
+                    <div class="chart-container">
+                        <canvas id="autoresChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos de Análisis -->
+            {% if grafico_promedios or grafico_distribucion or grafico_recomendados %}
+            <div class="charts-grid">
+                {% if grafico_promedios %}
+                <div class="chart-card">
+                    <h3 class="chart-title">📊 Promedio de Puntajes por Género</h3>
+                    <div class="chart-container-auto">
+                        <img src="{{ grafico_promedios }}" alt="Promedio por Género" style="max-width: 100%; height: auto;">
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if grafico_distribucion %}
+                <div class="chart-card">
+                    <h3 class="chart-title">🎯 Distribución de Puntajes por Género</h3>
+                    <div class="chart-container-auto">
+                        <img src="{{ grafico_distribucion }}" alt="Distribución de Puntajes" style="max-width: 100%; height: auto;">
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if grafico_recomendados %}
+                <div class="chart-card">
+                    <h3 class="chart-title">🏆 Libros Recomendados por Género</h3>
+                    <div class="chart-container-auto">
+                        <img src="{{ grafico_recomendados }}" alt="Libros Recomendados" style="max-width: 100%; height: auto;">
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Top Items -->
+            <div class="top-items">
+                <h3 class="top-items-title">Libros Mejor Calificados</h3>
+                <ul class="item-list" id="libros-mejor-calificados">
+                    {% for libro in libros_mejor_calificados %}
+                        <li>
+                            <span class="item-name">{{ libro.titulo }}</span>
+                            <span class="item-count">{{ libro.promedio_cal|floatformat:1 }} ⭐</span>
+                        </li>
+                    {% empty %}
+                        <li>
+                            <span class="item-name">No hay libros calificados aún</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <!-- Paginación -->
+                <div id="paginacion-libros" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                    <button id="btn-prev" style="padding: 8px 15px; background: #2196f3; color: white; border: none; border-radius: 5px; cursor: pointer; display: none;">← Anterior</button>
+                    <span id="info-pagina" style="color: #666; font-size: 14px;">Página <span id="current-page">1</span> de <span id="total-pages">1</span></span>
+                    <button id="btn-next" style="padding: 8px 15px; background: #2196f3; color: white; border: none; border-radius: 5px; cursor: pointer; display: none;">Siguiente →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Géneros Populares Chart
+        const generosCtx = document.getElementById('generosChart').getContext('2d');
+        const generosChart = new Chart(generosCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    {% for genero in generos_populares %}'{{ genero.nombre }}'{% if not forloop.last %}, {% endif %}{% endfor %}
+                ],
+                datasets: [{
+                    data: [
+                        {% for genero in generos_populares %}{{ genero.num_libros }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                    ],
+                    backgroundColor: [
+                        '#4caf50', '#2196f3', '#ff5722', '#9c27b0', '#ff9800'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Autores Populares Chart
+        const autoresCtx = document.getElementById('autoresChart').getContext('2d');
+        const autoresChart = new Chart(autoresCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    {% for autor in autores_populares %}'{{ autor.nombre }}'{% if not forloop.last %}, {% endif %}{% endfor %}
+                ],
+                datasets: [{
+                    label: 'Libros',
+                    data: [
+                        {% for autor in autores_populares %}{{ autor.num_libros }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                    ],
+                    backgroundColor: '#667eea'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Estado de paginación
+        let paginaActual = 1;
+        let totalPaginas = 1;
+
+        // Auto-refresh libros mejor calificados con paginación
+        function actualizarLibrosMejorCalificados(page = 1) {
+            console.log('Actualizando libros mejor calificados, página:', page);
+            fetch(`/api/libros-mejor-calificados/?page=${page}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Datos recibidos:', data);
+                    const container = document.getElementById('libros-mejor-calificados');
+                    const btnPrev = document.getElementById('btn-prev');
+                    const btnNext = document.getElementById('btn-next');
+                    const currentPageSpan = document.getElementById('current-page');
+                    const totalPagesSpan = document.getElementById('total-pages');
+                    
+                    paginaActual = data.current_page || 1;
+                    totalPaginas = data.num_pages || 1;
+                    
+                    if (data.libros && data.libros.length > 0) {
+                        container.innerHTML = data.libros.map(libro => `
+                            <li>
+                                <span class="item-name">${libro.titulo}</span>
+                                <span class="item-count">${libro.promedio} ⭐</span>
+                            </li>
+                        `).join('');
+                    } else {
+                        container.innerHTML = '<li><span class="item-name">No hay libros calificados aún</span></li>';
+                    }
+                    
+                    // Actualizar controles de paginación
+                    currentPageSpan.textContent = paginaActual;
+                    totalPagesSpan.textContent = totalPaginas;
+                    
+                    // Mostrar/ocultar botones
+                    if (data.has_previous) {
+                        btnPrev.style.display = 'inline-block';
+                    } else {
+                        btnPrev.style.display = 'none';
+                    }
+                    
+                    if (data.has_next) {
+                        btnNext.style.display = 'inline-block';
+                    } else {
+                        btnNext.style.display = 'none';
+                    }
+                    
+                    // Ocultar paginación si solo hay una página
+                    if (totalPaginas <= 1) {
+                        document.getElementById('paginacion-libros').style.display = 'none';
+                    } else {
+                        document.getElementById('paginacion-libros').style.display = 'flex';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al actualizar libros:', error);
+                });
+        }
+
+        // Event listeners para paginación
+        document.getElementById('btn-prev').addEventListener('click', function() {
+            if (paginaActual > 1) {
+                actualizarLibrosMejorCalificados(paginaActual - 1);
+            }
+        });
+
+        document.getElementById('btn-next').addEventListener('click', function() {
+            if (paginaActual < totalPaginas) {
+                actualizarLibrosMejorCalificados(paginaActual + 1);
+            }
+        });
+
+        // Actualizar cada 30 segundos
+        setInterval(() => actualizarLibrosMejorCalificados(paginaActual), 30000);
+
+        // También actualizar cuando la ventana vuelve a estar visible
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                actualizarLibrosMejorCalificados(paginaActual);
+            }
+        });
+
+        // Escuchar eventos de actualización de calificación desde localStorage (entre pestañas)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'calificacion_guardada') {
+                actualizarLibrosMejorCalificados(1); // Volver a página 1 para ver el nuevo libro
+            }
+        });
+
+        // Escuchar evento personalizado (misma pestaña)
+        window.addEventListener('calificacion-guardada', function() {
+            actualizarLibrosMejorCalificados(1);
+        });
+
+        // También verificar localStorage periódicamente (para la misma pestaña)
+        setInterval(function() {
+            if (localStorage.getItem('calificacion_guardada') === 'true') {
+                localStorage.removeItem('calificacion_guardada');
+                actualizarLibrosMejorCalificados(1);
+            }
+        }, 1000);
+
+        // Inicializar
+        actualizarLibrosMejorCalificados(1);
+
+        // Sidebar toggle functionality
+        document.getElementById('toggleSidebar').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            // Guardar estado en localStorage
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        });
+
+        // Restaurar estado del sidebar al cargar la página
+        const savedState = localStorage.getItem('sidebarCollapsed');
+        if (savedState === 'true') {
+            document.getElementById('sidebar').classList.add('collapsed');
+        }
+    </script>
+</body>
+</html>
+

@@ -1,5 +1,8 @@
 {
     "python.analysis.extraPaths": [
         "./biblioteca_virtual"
+    ],
+    "cursorpyright.analysis.extraPaths": [
+        "./biblioteca_virtual"
     ]
 }

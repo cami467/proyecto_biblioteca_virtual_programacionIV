@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direcciones de Email - Biblioteca Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: white;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4caf50, #e91e63, #03a9f4);
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        .nav-icon {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        .nav-link.active {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: white;
+        }
+        .page-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .warning-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            color: #1976d2;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .warning-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        .warning-text {
+            margin: 0;
+            line-height: 1.6;
+            color: #1976d2;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .form-control {
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+        }
+        .form-control:focus {
+            border-color: #2196f3;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+        .form-control::placeholder {
+            color: #999;
+        }
+        .btn-add {
+            background: #2196f3;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        .btn-add:hover {
+            background: #1976d2;
+            transform: translateX(2px);
+        }
+        .btn-add-icon {
+            margin-left: 8px;
+        }
+        .email-list {
+            margin-top: 40px;
+        }
+        .email-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+        }
+        .email-info {
+            flex: 1;
+        }
+        .email-address {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .email-verified {
+            color: #4caf50;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        .email-unverified {
+            color: #ff9800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        .verify-icon {
+            margin-right: 5px;
+        }
+        .email-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-action {
+            background: transparent;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .btn-action:hover {
+            background: #f5f5f5;
+            border-color: #2196f3;
+        }
+        .btn-primary-action {
+            background: #2196f3;
+            border-color: #2196f3;
+            color: white;
+        }
+        .btn-primary-action:hover {
+            background: #1976d2;
+        }
+        .btn-danger-action {
+            border-color: #f44336;
+            color: #f44336;
+        }
+        .btn-danger-action:hover {
+            background: #f44336;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span class="logo-text">Biblioteca Virtual</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista' %}" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'account_email' %}" class="nav-link active">
+                        <span class="nav-icon">📧</span>
+                        Cambiar Email
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'account_change_password' %}" class="nav-link">
+                        <span class="nav-icon">🔒</span>
+                        Cambiar Contraseña
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'socialaccount_connections' %}" class="nav-link">
+                        <span class="nav-icon">🔗</span>
+                        Conexiones de Cuenta
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'account_logout' %}" class="nav-link">
+                        <span class="nav-icon">🚪</span>
+                        Cerrar Sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1 class="page-title">Direcciones de Email</h1>
+
+            {% if not emailaddresses.exists %}
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <p class="warning-text">
+                        <strong>No tienes ninguna dirección de email configurada.</strong>
+                        Deberías agregar una dirección de email para poder recibir notificaciones, restablecer tu contraseña, etc.
+                    </p>
+                </div>
+            {% else %}
+                <div class="email-list">
+                    {% for emailaddress in emailaddresses %}
+                        <div class="email-item">
+                            <div class="email-info">
+                                <div class="email-address">{{ emailaddress.email }}</div>
+                                {% if emailaddress.verified %}
+                                    <div class="email-verified">
+                                        <span class="verify-icon">✓</span>
+                                        Verificado
+                                    </div>
+                                {% else %}
+                                    <div class="email-unverified">
+                                        <span class="verify-icon">⚠</span>
+                                        Sin verificar
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="email-actions">
+                                {% if not emailaddress.verified %}
+                                    <form method="post" action="{% url 'account_email' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action_send" value="Re-send Verification" />
+                                        <input type="hidden" name="email" value="{{ emailaddress.email }}" />
+                                        <button type="submit" class="btn-action btn-primary-action">Verificar</button>
+                                    </form>
+                                {% endif %}
+                                {% if emailaddress.primary %}
+                                    <button class="btn-action" disabled style="opacity: 0.6;">Principal</button>
+                                {% else %}
+                                    <form method="post" action="{% url 'account_email' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action_primary" value="Make Primary" />
+                                        <input type="hidden" name="email" value="{{ emailaddress.email }}" />
+                                        <button type="submit" class="btn-action">Hacer Principal</button>
+                                    </form>
+                                {% endif %}
+                                <form method="post" action="{% url 'account_email' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action_remove" value="Remove" />
+                                    <input type="hidden" name="email" value="{{ emailaddress.email }}" />
+                                    <button type="submit" class="btn-action btn-danger-action">Eliminar</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <h2 class="section-title">Agregar Dirección de Email</h2>
+            <form method="post" action="{% url 'account_email' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="email" class="form-control" placeholder="Dirección de email" required>
+                </div>
+                <button name="action_add" type="submit" class="btn-add">
+                    Agregar Email
+                    <span class="btn-add-icon">^</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Libros - Biblioteca Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: white;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+            position: relative;
+        }
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #f3e5f5 0%, #e3f2fd 100%);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin-right: 10px;
+        }
+        .logo-square {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .square-1 { background: #4caf50; }
+        .square-2 { background: #e91e63; }
+        .square-3 { background: #03a9f4; }
+        .square-4 { background: #1976d2; }
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logo-text-top,
+        .logo-text-bottom {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        .nav-icon {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .nav-link.active {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+        .nav-link.active .nav-icon {
+            color: #9c27b0;
+        }
+        .user-profile {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0;
+        }
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .profile-link {
+            color: #666;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: inline-block;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+        .profile-link:hover {
+            background: #2196f3;
+            color: white;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: white;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .page-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        .btn-add {
+            background: #2196f3;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .btn-add:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+        .search-bar {
+            margin-bottom: 25px;
+        }
+        .search-form {
+            width: 100%;
+        }
+        .search-input-wrapper {
+            position: relative;
+        }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #999;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #2196f3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-top: 4px;
+            display: none;
+            z-index: 1000;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .search-dropdown.show {
+            display: block;
+        }
+        .dropdown-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #f8f9fa;
+        }
+        .dropdown-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .dropdown-items {
+            padding: 4px 0;
+        }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        .dropdown-item:hover {
+            background-color: #f5f5f5;
+        }
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        .search-icon-small {
+            margin-right: 12px;
+            font-size: 16px;
+            color: #999;
+        }
+        .search-text {
+            font-size: 14px;
+            color: #333;
+            flex: 1;
+        }
+        .letter-filter-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .letter-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .letter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .letter-btn:hover {
+            background: #2196f3;
+            color: white;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+        }
+        .letter-btn.active {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+        .letter-btn.clear-filter {
+            width: auto;
+            padding: 0 12px;
+            font-size: 12px;
+        }
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table thead {
+            background: #f8f9fa;
+        }
+        .table thead th {
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-top: 1px solid #f0f0f0;
+        }
+        .book-cover {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .book-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .book-author {
+            font-size: 14px;
+            color: #666;
+        }
+        .actions-menu {
+            position: relative;
+        }
+        .actions-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .actions-btn:hover {
+            color: #333;
+        }
+        .download-btn {
+            background: #4caf50;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        .download-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            padding: 5px;
+        }
+        .dropdown-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            display: block;
+            transition: background 0.3s;
+        }
+        .dropdown-item:hover {
+            background: #f5f5f5;
+        }
+        .actions-menu:hover .dropdown-menu {
+            display: block;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-square square-1"></div>
+                    <div class="logo-square square-2"></div>
+                    <div class="logo-square square-3"></div>
+                    <div class="logo-square square-4"></div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-top">Biblioteca</div>
+                    <div class="logo-text-bottom">Virtual</div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'libros:dashboard' %}" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        Panel de Control
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:prestamo' %}" class="nav-link">
+                        <span class="nav-icon">📅</span>
+                        Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:consultar_prestamos' %}" class="nav-link">
+                        <span class="nav-icon">📋</span>
+                        Consultar Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:devolucion' %}" class="nav-link">
+                        <span class="nav-icon">✓</span>
+                        Devoluciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_usuarios' %}" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        Usuarios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista' %}" class="nav-link active">
+                        <span class="nav-icon">📚</span>
+                        Libros
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_autores' %}" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        Autores
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:descargas' %}" class="nav-link">
+                        <span class="nav-icon">⬇️</span>
+                        Descargas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:recomendaciones' %}" class="nav-link">
+                        <span class="nav-icon">💡</span>
+                        Recomendaciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:sobre_nosotros' %}" class="nav-link">
+                        <span class="nav-icon">ℹ️</span>
+                        Sobre Nosotros
+                    </a>
+                </li>
+            </ul>
+            
+            {% if user.is_authenticated %}
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+                    <div class="profile-info">
+                        <p class="profile-name">{{ user.first_name|default:user.username }}</p>
+                    </div>
+                </div>
+                <div class="profile-links">
+                    <a href="{% url 'usuarios:perfil' %}" class="profile-link">👤 Perfil</a>
+                    <form method="post" action="{% url 'usuarios:logout' %}" style="display: inline-block; width: 100%; margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="profile-link" style="width: 100%; text-align: left; border: none; background: none; padding: 10px 15px;">🚪 Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="user-profile">
+                <a href="{% url 'usuarios:login' %}" class="nav-link">🔐 Iniciar Sesión</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Catálogo de Libros</h1>
+                    <p class="page-subtitle">Gestiona tu colección de libros.</p>
+                </div>
+                {% if es_bibliotecario %}
+                    <a href="{% url 'libros:crear' %}" class="btn-add">
+                        <span>+</span>
+                        Añadir Libro
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="search-bar">
+                <form method="get" action="{% url 'libros:lista' %}" class="search-form" id="searchForm">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" 
+                               class="search-input" 
+                               name="q" 
+                               id="searchInput"
+                               placeholder="Buscar por palabras clave (ej: 'cómo' o 'como')..." 
+                               value="{{ request.GET.q }}"
+                               autocomplete="off">
+                        {% if request.GET.letra %}
+                            <input type="hidden" name="letra" value="{{ request.GET.letra }}">
+                        {% endif %}
+                        <!-- Dropdown de búsquedas recientes -->
+                        {% if busquedas_recientes %}
+                        <div class="search-dropdown" id="searchDropdown">
+                            <div class="dropdown-header">
+                                <span class="dropdown-title">Búsquedas recientes</span>
+                            </div>
+                            <div class="dropdown-items">
+                                {% for busqueda in busquedas_recientes %}
+                                    <div class="dropdown-item" data-search="{{ busqueda }}">
+                                        <span class="search-icon-small">🔍</span>
+                                        <span class="search-text">{{ busqueda }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filtro por letra inicial -->
+            <div class="letter-filter-container">
+                <h4 style="font-size: 14px; color: #666; margin-bottom: 10px; font-weight: 600;">Filtrar por letra inicial:</h4>
+                <div class="letter-filter">
+                    {% for letra in alfabeto %}
+                        <a href="?letra={{ letra }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" 
+                           class="letter-btn {% if request.GET.letra == letra %}active{% endif %}">
+                            {{ letra }}
+                        </a>
+                    {% endfor %}
+                    {% if request.GET.letra %}
+                        <a href="{% url 'libros:lista' %}{% if request.GET.q %}?q={{ request.GET.q }}{% endif %}" class="letter-btn clear-filter">
+                            ✕ Limpiar
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Portada</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>ISBN</th>
+                            <th>Páginas</th>
+                            <th>Publicado</th>
+                            <th>Descargar</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for libro in libros %}
+                            <tr>
+                                <td>
+                                    {% if libro.imagen_portada %}
+                                        <img src="{{ libro.imagen_portada.url }}" class="book-cover" alt="Portada de {{ libro.titulo }}" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div class="book-cover" style="background: #e0e0e0; display: none; align-items: center; justify-content: center; color: #999;">📚</div>
+                                    {% else %}
+                                        <div class="book-cover" style="background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999;">📚</div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="book-title">{{ libro.titulo }}</div>
+                                </td>
+                                <td>
+                                    <div class="book-author">{{ libro.autor.nombre }}</div>
+                                </td>
+                                <td>
+                                    <div style="font-family: monospace; font-size: 14px;">{{ libro.isbn }}</div>
+                                </td>
+                                <td>
+                                    <div style="font-size: 14px;">{{ libro.paginas|default:"—" }}</div>
+                                </td>
+                                <td>
+                                    <div style="font-size: 14px;">{{ libro.fecha_emision|date:"Y-m-d" }}</div>
+                                </td>
+                                <td>
+                                    {% if libro.pdf_exists %}
+                                        <a href="{{ libro.pdf_url.url }}" download="{{ libro.get_filename }}" class="download-btn" data-libro-id="{{ libro.pk }}">
+                                            <span>⬇</span> Descargar
+                                        </a>
+                                    {% else %}
+                                        <span style="color: #999; font-size: 14px;">No disponible</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="actions-menu">
+                                        <button class="actions-btn">⋮</button>
+                                        <div class="dropdown-menu">
+                                            <a href="{% url 'libros:detalle' libro.pk %}" class="dropdown-item">📖 Ver detalles</a>
+                                            {% if es_bibliotecario %}
+                                                <a href="{% url 'libros:editar' libro.pk %}" class="dropdown-item">✏️ Editar</a>
+                                                <a href="{% url 'libros:eliminar' libro.pk %}" class="dropdown-item" style="color: #dc3545;">🗑️ Eliminar</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="8">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">📚</div>
+                                        <h4>No hay libros registrados</h4>
+                                        <p>Comienza agregando tu primer libro a la colección.</p>
+                                        {% if es_bibliotecario %}
+                                            <a href="{% url 'libros:crear' %}" class="btn-add mt-3">Añadir Libro</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            {% if is_paginated %}
+            <nav aria-label="Navegación de páginas" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1{% if query %}&q={{ query }}{% endif %}{% if request.GET.letra %}&letra={{ request.GET.letra }}{% endif %}" aria-label="Primera">
+                                <span aria-hidden="true">&laquo;&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if request.GET.letra %}&letra={{ request.GET.letra }}{% endif %}" aria-label="Anterior">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;&laquo;</span>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if request.GET.letra %}&letra={{ request.GET.letra }}{% endif %}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if request.GET.letra %}&letra={{ request.GET.letra }}{% endif %}" aria-label="Siguiente">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{ query }}{% endif %}{% if request.GET.letra %}&letra={{ request.GET.letra }}{% endif %}" aria-label="Última">
+                                <span aria-hidden="true">&raquo;&raquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;&raquo;</span>
+                        </li>
+                    {% endif %}
+                </ul>
+                <div class="text-center text-muted mt-2">
+                    Mostrando {{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ paginator.count }} libros
+                </div>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dropdown de búsquedas recientes tipo Google
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchDropdown = document.getElementById('searchDropdown');
+            const searchForm = document.getElementById('searchForm');
+            const dropdownItems = document.querySelectorAll('.dropdown-item');
+            
+            if (searchInput && searchDropdown) {
+                // Mostrar dropdown al hacer focus
+                searchInput.addEventListener('focus', function() {
+                    searchDropdown.classList.add('show');
+                });
+                
+                // Mostrar dropdown al escribir
+                searchInput.addEventListener('input', function() {
+                    searchDropdown.classList.add('show');
+                });
+                
+                // Ocultar dropdown al hacer clic fuera
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                        searchDropdown.classList.remove('show');
+                    }
+                });
+                
+                // Manejar clic en items del dropdown
+                dropdownItems.forEach(function(item) {
+                    item.addEventListener('click', function() {
+                        const searchText = this.getAttribute('data-search');
+                        searchInput.value = searchText;
+                        searchForm.submit();
+                    });
+                });
+                
+                // Ocultar dropdown al enviar el formulario
+                if (searchForm) {
+                    searchForm.addEventListener('submit', function() {
+                        searchDropdown.classList.remove('show');
+                    });
+                }
+            }
+        });
+    </script>
+    {% if user.is_authenticated %}
+    <script>
+        // Registrar descargas cuando el usuario hace clic en los botones de descarga
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadButtons = document.querySelectorAll('.download-btn[data-libro-id]');
+            downloadButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const libroId = this.getAttribute('data-libro-id');
+                    
+                    if (libroId) {
+                        // Registrar la descarga
+                        fetch(`/libro/${libroId}/registrar-descarga/`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                console.log('Descarga registrada');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al registrar descarga:', error);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

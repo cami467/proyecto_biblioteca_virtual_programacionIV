@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autores - Biblioteca Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: white;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+            position: relative;
+        }
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #f3e5f5 0%, #e3f2fd 100%);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin-right: 10px;
+        }
+        .logo-square {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .square-1 { background: #4caf50; }
+        .square-2 { background: #e91e63; }
+        .square-3 { background: #03a9f4; }
+        .square-4 { background: #1976d2; }
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logo-text-top,
+        .logo-text-bottom {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        .nav-icon {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .nav-link.active {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+        .nav-link.active .nav-icon {
+            color: #9c27b0;
+        }
+        .user-profile {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0;
+        }
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .profile-link {
+            color: #666;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: inline-block;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+        .profile-link:hover {
+            background: #2196f3;
+            color: white;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background: white;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .page-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        .btn-add {
+            background: #2196f3;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .btn-add:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+            color: white;
+        }
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table thead {
+            background: #f8f9fa;
+        }
+        .table thead th {
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-top: 1px solid #f0f0f0;
+        }
+        .author-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .author-info {
+            font-size: 14px;
+            color: #666;
+        }
+        .actions-menu {
+            position: relative;
+        }
+        .actions-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .actions-btn:hover {
+            color: #333;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            min-width: 150px;
+            padding: 5px;
+        }
+        .dropdown-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            display: block;
+            transition: background 0.3s;
+        }
+        .dropdown-item:hover {
+            background: #f5f5f5;
+        }
+        .dropdown-item.delete {
+            color: #dc3545;
+        }
+        .dropdown-item.delete:hover {
+            background: #fee;
+        }
+        .actions-menu:hover .dropdown-menu {
+            display: block;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-square square-1"></div>
+                    <div class="logo-square square-2"></div>
+                    <div class="logo-square square-3"></div>
+                    <div class="logo-square square-4"></div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-top">Biblioteca</div>
+                    <div class="logo-text-bottom">Virtual</div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'libros:dashboard' %}" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        Panel de Control
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:prestamo' %}" class="nav-link">
+                        <span class="nav-icon">📅</span>
+                        Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:consultar_prestamos' %}" class="nav-link">
+                        <span class="nav-icon">📋</span>
+                        Consultar Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:devolucion' %}" class="nav-link">
+                        <span class="nav-icon">✓</span>
+                        Devoluciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_usuarios' %}" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        Usuarios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista' %}" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        Libros
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_autores' %}" class="nav-link active">
+                        <span class="nav-icon">👥</span>
+                        Autores
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:descargas' %}" class="nav-link">
+                        <span class="nav-icon">⬇️</span>
+                        Descargas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:recomendaciones' %}" class="nav-link">
+                        <span class="nav-icon">💡</span>
+                        Recomendaciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:sobre_nosotros' %}" class="nav-link">
+                        <span class="nav-icon">ℹ️</span>
+                        Sobre Nosotros
+                    </a>
+                </li>
+            </ul>
+            
+            {% if user.is_authenticated %}
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+                    <div class="profile-info">
+                        <p class="profile-name">{{ user.first_name|default:user.username }}</p>
+                    </div>
+                </div>
+                <div class="profile-links">
+                    <a href="{% url 'usuarios:perfil' %}" class="profile-link">👤 Perfil</a>
+                    <form method="post" action="{% url 'usuarios:logout' %}" style="display: inline-block; width: 100%; margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="profile-link" style="width: 100%; text-align: left; border: none; background: none; padding: 10px 15px;">🚪 Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="user-profile">
+                <a href="{% url 'usuarios:login' %}" class="nav-link">🔐 Iniciar Sesión</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Autores</h1>
+                    <p class="page-subtitle">Gestiona tu colección de autores.</p>
+                </div>
+                {% if es_bibliotecario %}
+                    <a href="{% url 'libros:crear_autor' %}" class="btn-add">
+                        <span>+</span>
+                        Añadir Autor
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Nombre</th>
+                            <th>Nacionalidad</th>
+                            <th>Biografía</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for autor in autores %}
+                            <tr>
+                                <td>
+                                    {% if autor.foto %}
+                                        <img src="{{ autor.foto.url }}" class="author-photo" alt="Foto de {{ autor.nombre }}">
+                                    {% else %}
+                                        <div class="author-photo" style="background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999;">👤</div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="author-name">{{ autor.nombre }}</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">{{ autor.nacionalidad|default:"No especificada" }}</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">{{ autor.biografia|truncatewords:15|default:"Sin biografía" }}</div>
+                                </td>
+                                <td>
+                                    {% if es_bibliotecario %}
+                                    <div class="actions-menu">
+                                        <button class="actions-btn">⋮</button>
+                                        <div class="dropdown-menu">
+                                            <a href="{% url 'libros:editar_autor' autor.pk %}" class="dropdown-item">✏️ Editar</a>
+                                            <a href="{% url 'libros:eliminar_autor' autor.pk %}" class="dropdown-item delete">🗑️ Eliminar</a>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">👥</div>
+                                        <h4>No hay autores registrados</h4>
+                                        <p>Comienza agregando tu primer autor a la colección.</p>
+                                        {% if es_bibliotecario %}
+                                            <a href="{% url 'libros:crear_autor' %}" class="btn-add mt-3">Añadir Autor</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            {% if is_paginated %}
+            <nav aria-label="Navegación de páginas" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1" aria-label="Primera">
+                                <span aria-hidden="true">&laquo;&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Anterior">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;&laquo;</span>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Siguiente">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Última">
+                                <span aria-hidden="true">&raquo;&raquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;&raquo;</span>
+                        </li>
+                    {% endif %}
+                </ul>
+                <div class="text-center text-muted mt-2">
+                    Mostrando {{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ paginator.count }} autores
+                </div>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

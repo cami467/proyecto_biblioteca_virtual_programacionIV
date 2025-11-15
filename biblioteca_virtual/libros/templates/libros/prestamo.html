@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Préstamo - Biblioteca Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f5f5;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+            position: relative;
+        }
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #f3e5f5 0%, #e3f2fd 100%);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin-right: 10px;
+        }
+        .logo-square {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .square-1 { background: #4caf50; }
+        .square-2 { background: #e91e63; }
+        .square-3 { background: #03a9f4; }
+        .square-4 { background: #1976d2; }
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logo-text-top,
+        .logo-text-bottom {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background: #f5f5f5;
+        }
+        .nav-icon {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .nav-link.active {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+        .nav-link.active .nav-icon {
+            color: #9c27b0;
+        }
+        .user-profile {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0;
+        }
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .profile-link {
+            color: #666;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: inline-block;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+        }
+        .profile-link:hover {
+            background: #2196f3;
+            color: white;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-header {
+            background: #1976d2;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header-top-text {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .header-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+        .form-section {
+            flex: 1;
+            max-width: 500px;
+        }
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 14px;
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            font-size: 14px;
+            width: 100%;
+        }
+        .form-control:focus {
+            border-color: #9c27b0;
+            box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+            outline: none;
+        }
+        .btn-prestar {
+            background: #1976d2;
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-prestar:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.3);
+        }
+        .illustration-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 500px;
+        }
+        .library-scene {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+        }
+        .counter {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 60px;
+            background: #9c27b0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+        }
+        .counter-text {
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .librarian {
+            position: absolute;
+            bottom: 140px;
+            left: 20%;
+            width: 80px;
+            height: 120px;
+            background: #9e9e9e;
+            border-radius: 50% 50% 40% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .librarian::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            width: 60px;
+            height: 60px;
+            background: #9e9e9e;
+            border-radius: 50%;
+        }
+        .book-green {
+            position: absolute;
+            bottom: 150px;
+            left: 35%;
+            width: 40px;
+            height: 50px;
+            background: #4caf50;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .user-figure {
+            position: absolute;
+            bottom: 140px;
+            right: 20%;
+            width: 80px;
+            height: 120px;
+            background: #ffeb3b;
+            border-radius: 50% 50% 40% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .user-figure::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            width: 60px;
+            height: 60px;
+            background: #ffeb3b;
+            border-radius: 50%;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .content-area {
+                padding: 20px;
+            }
+            .form-container {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .illustration-section {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-square square-1"></div>
+                    <div class="logo-square square-2"></div>
+                    <div class="logo-square square-3"></div>
+                    <div class="logo-square square-4"></div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-top">Biblioteca</div>
+                    <div class="logo-text-bottom">Virtual</div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'libros:dashboard' %}" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        Principal
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:prestamo' %}" class="nav-link active">
+                        <span class="nav-icon">📅</span>
+                        Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:consultar_prestamos' %}" class="nav-link">
+                        <span class="nav-icon">📋</span>
+                        Consultar Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:devolucion' %}" class="nav-link">
+                        <span class="nav-icon">✓</span>
+                        Devoluciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista_usuarios' %}" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        Usuarios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:lista' %}" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        Libros
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'libros:dashboard' %}" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        Reportes
+                    </a>
+                </li>
+            </ul>
+            
+            {% if user.is_authenticated %}
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+                    <div class="profile-info">
+                        <p class="profile-name">{{ user.first_name|default:user.username }}</p>
+                    </div>
+                </div>
+                <div class="profile-links">
+                    <a href="{% url 'usuarios:perfil' %}" class="profile-link">👤 Perfil</a>
+                    <form method="post" action="{% url 'usuarios:logout' %}" style="display: inline-block; width: 100%; margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="profile-link" style="width: 100%; text-align: left; border: none; background: none; padding: 10px 15px;">🚪 Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="user-profile">
+                <a href="{% url 'usuarios:login' %}" class="nav-link">🔐 Iniciar Sesión</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <div class="top-header">
+                <div class="header-top-text">We ♥ the reading!</div>
+                <div class="header-title">Administración/Control/Biblioteca</div>
+                <div class="header-date">Hoy es {% now "d \d\e F \d\e Y" %}</div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="form-container">
+                    <div class="illustration-section">
+                        <div class="library-scene">
+                            <div class="counter">
+                                <div class="counter-text">Biblioteca</div>
+                            </div>
+                            <div class="librarian"></div>
+                            <div class="book-green"></div>
+                            <div class="user-figure"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h1 class="page-title">Nuevo Préstamo</h1>
+                        
+                        {% if mensaje %}
+                        <div class="alert {% if tipo_mensaje == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                            {{ mensaje }}
+                        </div>
+                        {% endif %}
+
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.folio_usuario.id_for_label }}">
+                                    {{ form.folio_usuario.label }}
+                                </label>
+                                {{ form.folio_usuario }}
+                                {% if form.folio_usuario.errors %}
+                                    <div style="color: #dc3545; font-size: 14px; margin-top: 5px;">
+                                        {{ form.folio_usuario.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.libro_id.id_for_label }}">
+                                    {{ form.libro_id.label }}
+                                </label>
+                                {{ form.libro_id }}
+                                {% if form.libro_id.errors %}
+                                    <div style="color: #dc3545; font-size: 14px; margin-top: 5px;">
+                                        {{ form.libro_id.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="{{ form.fecha_devolucion_esperada.id_for_label }}">
+                                    {{ form.fecha_devolucion_esperada.label }}
+                                </label>
+                                {{ form.fecha_devolucion_esperada }}
+                                {% if form.fecha_devolucion_esperada.errors %}
+                                    <div style="color: #dc3545; font-size: 14px; margin-top: 5px;">
+                                        {{ form.fecha_devolucion_esperada.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                                {% if form.fecha_devolucion_esperada.help_text %}
+                                    <small class="form-text text-muted">{{ form.fecha_devolucion_esperada.help_text }}</small>
+                                {% endif %}
+                            </div>
+
+                            <button type="submit" class="btn-prestar">Prestar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

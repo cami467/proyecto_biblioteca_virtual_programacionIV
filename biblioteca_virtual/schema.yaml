@@ -1,0 +1,1549 @@
+openapi: 3.0.3
+info:
+  title: API de la Biblioteca Virtual
+  version: 1.0.0
+  description: Documentación de la API del Proyecto Final de Programación IV
+paths:
+  /api/analisis/:
+    get:
+      operationId: api_analisis_retrieve
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalisisResponse'
+          description: ''
+        '404':
+          description: No hay calificaciones cargadas
+  /api/autores/:
+    get:
+      operationId: api_autores_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AutorRead'
+          description: ''
+    post:
+      operationId: api_autores_create
+      tags:
+      - api
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                nacionalidad:
+                  type: string
+                biografia:
+                  type: string
+                foto:
+                  type: string
+                  format: binary
+              required:
+              - nombre
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutorJsonRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutorRead'
+          description: ''
+  /api/autores/{id}/:
+    get:
+      operationId: api_autores_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this autor.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutorRead'
+          description: ''
+    put:
+      operationId: api_autores_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this autor.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                nacionalidad:
+                  type: string
+                biografia:
+                  type: string
+                foto:
+                  type: string
+                  format: binary
+              required:
+              - nombre
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutorJsonRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutorRead'
+          description: ''
+    patch:
+      operationId: api_autores_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this autor.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                nacionalidad:
+                  type: string
+                biografia:
+                  type: string
+                foto:
+                  type: string
+                  format: binary
+              required:
+              - nombre
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAutorJsonRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutorRead'
+          description: ''
+    delete:
+      operationId: api_autores_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this autor.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/calificaciones/:
+    get:
+      operationId: api_calificaciones_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Calificacion'
+          description: ''
+    post:
+      operationId: api_calificaciones_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calificacion'
+          description: ''
+  /api/calificaciones/{id}/:
+    get:
+      operationId: api_calificaciones_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this calificación.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calificacion'
+          description: ''
+    put:
+      operationId: api_calificaciones_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this calificación.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calificacion'
+          description: ''
+    patch:
+      operationId: api_calificaciones_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this calificación.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCalificacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCalificacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCalificacion'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calificacion'
+          description: ''
+    delete:
+      operationId: api_calificaciones_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this calificación.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/generos/:
+    get:
+      operationId: api_generos_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Genero'
+          description: ''
+    post:
+      operationId: api_generos_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Genero'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Genero'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Genero'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+  /api/generos/{id}/:
+    get:
+      operationId: api_generos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this genero.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+    put:
+      operationId: api_generos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this genero.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Genero'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Genero'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Genero'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+    patch:
+      operationId: api_generos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this genero.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGenero'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGenero'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGenero'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+    delete:
+      operationId: api_generos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this genero.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/libros/:
+    get:
+      operationId: api_libros_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Libro'
+          description: ''
+    post:
+      operationId: api_libros_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Libro'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+  /api/libros/{id}/:
+    get:
+      operationId: api_libros_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+    put:
+      operationId: api_libros_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Libro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Libro'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+    patch:
+      operationId: api_libros_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+    delete:
+      operationId: api_libros_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/libros/{id}/autor/:
+    patch:
+      operationId: api_libros_autor_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLibroAutorAsignacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLibroAutorAsignacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLibroAutorAsignacion'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+  /api/libros/{id}/calificaciones/:
+    get:
+      operationId: api_libros_calificaciones_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Calificacion'
+          description: ''
+    post:
+      operationId: api_libros_calificaciones_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Calificacion'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calificacion'
+          description: ''
+  /api/libros/{id}/generos/:
+    post:
+      operationId: api_libros_generos_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LibroGeneroAsignacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LibroGeneroAsignacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LibroGeneroAsignacion'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+  /api/libros/{id}/imagen_portada/:
+    post:
+      operationId: api_libros_imagen_portada_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LibroArchivo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LibroArchivo'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+  /api/libros/{id}/pdf/:
+    post:
+      operationId: api_libros_pdf_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LibroArchivo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LibroArchivo'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+          description: ''
+  /api/libros/{id}/promedio/:
+    get:
+      operationId: api_libros_promedio_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this libro.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromedioResponse'
+          description: ''
+  /api/libros/estadisticas/:
+    get:
+      operationId: api_libros_estadisticas_retrieve
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibroEstadisticas'
+          description: ''
+  /api/libros/export/:
+    get:
+      operationId: api_libros_export_retrieve
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: Archivo CSV con el listado de libros
+  /api/libros/validar-isbn/:
+    get:
+      operationId: api_libros_validar_isbn_retrieve
+      parameters:
+      - in: query
+        name: isbn
+        schema:
+          type: string
+        description: ISBN a validar
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ISBNValido'
+          description: ''
+  /api/registro/:
+    post:
+      operationId: api_registro_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Registro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Registro'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroResponse'
+          description: ''
+        '400':
+          description: Errores de validación
+  /api/resenas/:
+    get:
+      operationId: api_resenas_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Resena'
+          description: ''
+    post:
+      operationId: api_resenas_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resena'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+  /api/resenas/{id}/:
+    get:
+      operationId: api_resenas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reseña.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+    put:
+      operationId: api_resenas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reseña.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resena'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resena'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+    patch:
+      operationId: api_resenas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reseña.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedResena'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedResena'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedResena'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+          description: ''
+    delete:
+      operationId: api_resenas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reseña.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/token/:
+    post:
+      operationId: api_token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: api_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+components:
+  schemas:
+    AnalisisResponse:
+      type: object
+      properties:
+        total_calificaciones:
+          type: integer
+        promedio_por_genero:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+        promedio_por_autor:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+        recomendados_por_genero:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        grafico_genero_base64:
+          type: string
+        grafico_autor_base64:
+          type: string
+        csv_path:
+          type: string
+      required:
+      - csv_path
+      - grafico_autor_base64
+      - grafico_genero_base64
+      - promedio_por_autor
+      - promedio_por_genero
+      - recomendados_por_genero
+      - total_calificaciones
+    AutorJsonRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          maxLength: 100
+        nacionalidad:
+          type: string
+          maxLength: 100
+        biografia:
+          type: string
+        foto_url:
+          type: string
+          format: uri
+      required:
+      - nombre
+    AutorRead:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+        nacionalidad:
+          type: string
+          nullable: true
+          maxLength: 100
+        biografia:
+          type: string
+          nullable: true
+        foto:
+          type: string
+          format: uri
+          readOnly: true
+        foto_url:
+          type: string
+          readOnly: true
+        libros_count:
+          type: string
+          readOnly: true
+      required:
+      - foto
+      - foto_url
+      - id
+      - libros_count
+      - nombre
+    Calificacion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        libro:
+          type: integer
+          readOnly: true
+        usuario:
+          type: string
+          readOnly: true
+        puntaje:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comentario:
+          type: string
+        fecha:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - fecha
+      - id
+      - libro
+      - puntaje
+      - usuario
+    Genero:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 50
+        libros_count:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - libros_count
+      - nombre
+    ISBNValido:
+      type: object
+      properties:
+        isbn:
+          type: string
+        disponible:
+          type: boolean
+      required:
+      - disponible
+      - isbn
+    Libro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        fecha_emision:
+          type: string
+          format: date
+        descripcion:
+          type: string
+        isbn:
+          type: string
+          maxLength: 13
+        editorial:
+          type: string
+          maxLength: 100
+        idioma:
+          type: string
+          maxLength: 50
+        pdf_url:
+          type: string
+          format: uri
+        imagen_portada:
+          type: string
+          format: uri
+          nullable: true
+        autor:
+          allOf:
+          - $ref: '#/components/schemas/AutorRead'
+          readOnly: true
+        autor_id:
+          type: integer
+          writeOnly: true
+        generos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Genero'
+          readOnly: true
+        generos_id:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+      required:
+      - autor
+      - descripcion
+      - editorial
+      - fecha_emision
+      - generos
+      - id
+      - idioma
+      - isbn
+      - pdf_url
+      - titulo
+    LibroArchivo:
+      type: object
+      properties:
+        archivo:
+          type: string
+          format: uri
+      required:
+      - archivo
+    LibroEstadisticas:
+      type: object
+      properties:
+        total:
+          type: integer
+        por_genero:
+          type: object
+          additionalProperties:
+            type: integer
+        promedio_calificaciones:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - por_genero
+      - promedio_calificaciones
+      - total
+    LibroGeneroAsignacion:
+      type: object
+      properties:
+        generos_id:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+      required:
+      - generos_id
+    PatchedAutorJsonRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          maxLength: 100
+        nacionalidad:
+          type: string
+          maxLength: 100
+        biografia:
+          type: string
+        foto_url:
+          type: string
+          format: uri
+    PatchedCalificacion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        libro:
+          type: integer
+          readOnly: true
+        usuario:
+          type: string
+          readOnly: true
+        puntaje:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comentario:
+          type: string
+        fecha:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedGenero:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 50
+        libros_count:
+          type: string
+          readOnly: true
+    PatchedLibro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        fecha_emision:
+          type: string
+          format: date
+        descripcion:
+          type: string
+        isbn:
+          type: string
+          maxLength: 13
+        editorial:
+          type: string
+          maxLength: 100
+        idioma:
+          type: string
+          maxLength: 50
+        pdf_url:
+          type: string
+          format: uri
+        imagen_portada:
+          type: string
+          format: uri
+          nullable: true
+        autor:
+          allOf:
+          - $ref: '#/components/schemas/AutorRead'
+          readOnly: true
+        autor_id:
+          type: integer
+          writeOnly: true
+        generos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Genero'
+          readOnly: true
+        generos_id:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+    PatchedLibroAutorAsignacion:
+      type: object
+      properties:
+        autor_id:
+          type: integer
+    PatchedResena:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        comentario:
+          type: string
+        positiva:
+          type: boolean
+        fecha:
+          type: string
+          format: date-time
+          readOnly: true
+        libro:
+          type: integer
+        usuario:
+          type: integer
+    PromedioResponse:
+      type: object
+      properties:
+        libro:
+          type: integer
+        promedio:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - libro
+      - promedio
+    Registro:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - password
+      - username
+    RegistroResponse:
+      type: object
+      properties:
+        mensaje:
+          type: string
+      required:
+      - mensaje
+    Resena:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        comentario:
+          type: string
+        positiva:
+          type: boolean
+        fecha:
+          type: string
+          format: date-time
+          readOnly: true
+        libro:
+          type: integer
+        usuario:
+          type: integer
+      required:
+      - comentario
+      - fecha
+      - id
+      - libro
+      - usuario
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - password
+      - refresh
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

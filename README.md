@@ -235,14 +235,6 @@ Recomendaciones de usuarios sobre libros:
 - `votos_negativos`: Contador de votos negativos
 - Propiedad `puntaje_neto`: votos_positivos - votos_negativos
 
-#### `VotoRecomendacion`
-Votos individuales de usuarios:
-- `recomendacion`: Recomendación votada (ForeignKey)
-- `usuario`: Usuario que vota (ForeignKey)
-- `positivo`: True para 👍, False para 👎
-- `fecha`: Fecha del voto (automática)
-- Unique constraint: un usuario solo puede votar una vez por recomendación
-
 ### Endpoints Principales
 
 #### Vista de Recomendaciones
@@ -337,105 +329,6 @@ Votos individuales de usuarios:
 #### Panel de Usuario
 - Próxima actualización: mostrar recomendaciones del usuario
 
-### Estructura de Archivos
-
-biblioteca_virtual/
-├── manage.py                          # Script de gestión de Django
-├── schema.yaml                        # Esquema OpenAPI/Swagger
-│
-├── biblioteca_virtual/                # Configuración del proyecto
-│   ├── __init__.py
-│   ├── asgi.py                        # Configuración ASGI
-│   ├── settings.py                    # Configuración principal
-│   ├── urls.py                        # URLs principales
-│   └── wsgi.py                        # Configuración WSGI
-│
-├── libros/                            # Aplicación principal de libros
-│   ├── __init__.py
-│   ├── admin.py                       # Configuración del admin de Django
-│   ├── apps.py                        # Configuración de la app
-│   ├── constants.py                   # Constantes del proyecto
-│   ├── exceptions.py                  # Excepciones personalizadas
-│   ├── forms.py                       # Formularios (LibroForm, AutorForm, RecomendacionForm)
-│   ├── models.py                      # Modelos (Libro, Autor, Genero, Recomendacion, etc.)
-│   ├── serializers.py                 # Serializers para DRF
-│   ├── services.py                    # Capa de servicios (lógica de negocio)
-│   ├── tests.py                       # Tests unitarios
-│   ├── urls.py                        # URLs de la app libros
-│   ├── views.py                       # Vistas (CBV, FBV, ViewSets)
-│   │
-│   ├── migrations/                    # Migraciones de base de datos
-│   │   ├── 0001_initial.py
-│   │   ├── 0002_calificación_comentario_alter_calificación_puntaje_and_more.py
-│   │   ├── 0003_alter_autor_nacionalidad.py
-│   │   ├── 0004_libro_paginas.py
-│   │   ├── 0005_descarga.py
-│   │   ├── 0006_etiqueta_recomendacion_votorecomendacion_and_more.py
-│   │   └── __init__.py
-│   │
-│   ├── templates/
-│   │   ├── base.html                  # Template base
-│   │   ├── autores/
-│   │   │   ├── confirmar_eliminacion.html
-│   │   │   ├── formulario_autor.html
-│   │   │   └── lista_autores.html
-│   │   └── libros/
-│   │       ├── confirmar_eliminacion.html
-│   │       ├── dashboard.html         # Panel de control
-│   │       ├── detalle_libro.html     # Detalle de libro
-│   │       ├── formulario_libro.html  # Formulario crear/editar libro
-│   │       ├── formulario_recomendacion.html
-│   │       ├── lista_descargas.html   # Historial de descargas
-│   │       ├── lista_libros.html      # Lista de libros
-│   │       ├── recomendaciones.html   # Página de recomendaciones
-│   │       └── sobre_nosotros.html    # Página "Sobre Nosotros"
-│   │
-│   └── templatetags/
-│       ├── __init__.py
-│       └── user_groups.py             # Template tags personalizados
-│
-├── usuarios/                          # Aplicación de usuarios
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── forms.py                       # Formularios de usuario
-│   ├── models.py                      # Modelo PerfilUsuario
-│   ├── signals.py                     # Señales de Django
-│   ├── urls.py                        # URLs de usuarios
-│   ├── views.py                       # Vistas de usuarios
-│   ├── migrations/
-│   │   ├── 0001_initial.py
-│   │   └── __init__.py
-│   └── templates/
-│       └── usuarios/
-│           ├── acceso_denegado.html
-│           ├── login.html
-│           ├── perfil.html
-│           └── registro.html
-│
-├── logs/                              # Archivos de log
-│   ├── biblioteca.log                 # Log general
-│   └── errors.log                     # Log de errores
-│
-├── media/                             # Archivos multimedia
-│   ├── grafico_distribucion_puntajes.png
-│   ├── grafico_libros_recomendados.png
-│   ├── grafico_promedios_por_genero.png
-│   ├── autores/                       # Fotos de autores
-│   ├── exports/                       # Exportaciones CSV
-│   │   └── calificaciones.csv
-│   ├── libros/
-│   │   ├── pdf/                       # Archivos PDF de libros
-│   │   └── portadas/                  # Portadas de libros
-│   └── perfiles/                      # Fotos de perfil de usuarios
-│
-└── templates/                         # Templates globales (all-auth)
-    ├── account/
-    │   ├── email.html
-    │   └── password_change.html
-    └── socialaccount/
-        └── login.html
-
 ### Casos de Uso
 
 #### Escenario 1: Nuevo Usuario
@@ -457,12 +350,4 @@ biblioteca_virtual/
 4. Analiza libros más recomendados
 
 
-### Mejoras Futuras
 
-- Sistema de reportes para contenido inapropiado
-- Notificaciones cuando tu recomendación recibe votos
-- Widget de "Top Recomendaciones de la Semana"
-- Integración con IA para sugerencias automáticas
-- Exportación de estadísticas de recomendaciones
-
----

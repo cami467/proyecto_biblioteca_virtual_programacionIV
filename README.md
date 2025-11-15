@@ -4,7 +4,7 @@
 # Marian Romero
 # Milagros Acosta
 # Nilsa Palacios
-# Ana 
+# Ana Denis
 
 Proyecto final para la materia de Programación IV – Universidad UNINORTE. Este proyecto implementa una plataforma en Django para registrar, listar y analizar libros, autores, calificaciones y reseñas, con autenticación por token y soporte de análisis de datos en Google Colab.
 
@@ -22,14 +22,6 @@ Proyecto final para la materia de Programación IV – Universidad UNINORTE. Est
 - Faker: 24.10
 - fpdf, Pillow (para generación de libros PDF y portadas)
 
-### Cuentas de prueba
-
-- **AdminBibliotecario**: `bibliotecario / password123`
-- **Lector**: `lector / password123`
-
-Estas cuentas se crearán manualmente o asignando los usuarios a los grupos generados automáticamente (`AdminBibliotecario` y `Lector`).
-
----
 
 ## 2. Instalaciones y Configuración
 
@@ -79,10 +71,6 @@ python manage.py migrate
 ```bash
 python crear_usuarios_admin.py
 ```
-
-Esto creará los usuarios de prueba necesarios (`bibliotecario` y `lector`) y los asignará a los grupos correspondientes.
-
----
 
 ## 3. Explicación del Programa
 
@@ -325,17 +313,10 @@ Votos individuales de usuarios:
 5. Seleccionar etiquetas temáticas (opcional)
 6. Clic en "Guardar Recomendación"
 
-**Ejemplo de motivo:**
-```
-Este libro me encantó por su narrativa fluida y personajes entrañables. 
-La trama mantiene el suspenso hasta el final y los diálogos son naturales. 
-Recomendado para amantes del género policial con toques de humor.
-```
-
 #### Votar Recomendaciones
 
-- **👍 Voto Positivo:** Útil, te ayudó a decidir
-- **👎 Voto Negativo:** No es útil, no recomendado
+- ** Voto Positivo:** Útil, te ayudó a decidir
+- **Voto Negativo:** No es útil, no recomendado
 - **Comportamiento:** Un solo voto por usuario. Clic para votar, otro clic para anular.
 
 ### Vistas y Componentes
@@ -475,22 +456,6 @@ biblioteca_virtual/
 3. Monitorea tendencias de votación
 4. Analiza libros más recomendados
 
-### Buenas Prácticas
-
-1. **Motivos Descriptivos:**
-   - Evitar spoilers
-   - Explicar qué hace especial el libro
-   - Mencionar para quién es adecuado
-
-2. **Etiquetas Precisas:**
-   - Seleccionar 1-3 etiquetas principales
-   - Evitar demasiadas etiquetas
-   - Usar las existentes antes de pedir nuevas
-
-3. **Votación Consciente:**
-   - Votar basándose en la calidad de la recomendación
-   - No votar por desacuerdo con el contenido del libro
-   - Reportar contenido inapropiado
 
 ### Mejoras Futuras
 
